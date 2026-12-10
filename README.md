@@ -122,7 +122,30 @@ cd proyeEntregaFinal
 
 ### 2. Preparar la base de datos
 
-Verifica que MySQL esté en ejecución, crea la base de datos `tienda` (ver sección anterior) y crea las tablas necesarias.
+Como ddl-auto está en validate, Hibernate no crea las tablas: solo verifica que existan y coincidan con las entidades.
+Por lo tanto, antes de iniciar la aplicación hay que crear la base y las tablas:
+
+CREATE DATABASE tienda;
+USE tienda;
+
+CREATE TABLE categoria (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(255)
+);
+
+CREATE TABLE producto (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(255),
+    precio DECIMAL(38,2),
+    stock INT NOT NULL,
+    categoria_id INT,
+    FOREIGN KEY (categoria_id) REFERENCES categoria(id)
+);
+
+Endpoints se cargan directamente en la base
+INSERT INTO categoria (nombre) VALUES ('Belleza'), ('Electronica'), ('Accesorios');
+
+Si el usuario o la contraseña de MySQL son otros, se modifican en application.properties.
 
 ### 3. Ejecutar la aplicación
 
